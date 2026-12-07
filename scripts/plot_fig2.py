@@ -22,7 +22,7 @@ from glo.evaluation import pd_curve  # noqa: E402
 import paper_style  # noqa: E402  (scripts/paper_style.py)
 
 ROOT = Path(__file__).resolve().parents[1]
-LABELS = {"glo_pulse_train": "GLO pulse train (prop.)", "glo_multiharmonic": "GLO multiharmonic (prop.)",
+LABELS = {"glo_pulse_train": "GLO-PT (prop.)", "glo_multiharmonic": "GLO-MH (prop.)",
           "rcc": "RCC", "ics2": "ICS2", "lcgram": "LCgram", "pesogram": "PESOgram"}
 ORDER = list(LABELS)  # plotting and legend order
 ROWS = {"gaussian": "Gaussian", "logistic": "Logistic", "student_t": "Student-$t$"}
