@@ -1,0 +1,20 @@
+{
+    "fault_type": "OR",
+    "fault_order": 6.17,
+    "prewhitening": {"ar_order": 10, "trim": 5},
+    "detector": {
+        "noise_model": "logistic",
+        "envelope_highpass_bins": 0,
+        "envelope_remove_mean": true,
+        "filter_bank": {"f1": 200, "f2": 800, "bw1": 50, "bw2": 300, "n_fc": 30, "n_bw": 5},
+        "period_rel_range": 0.02,
+        "n_periods": 200,
+        "n_harmonics": 5,
+        "nfft_factor": 4,
+        "pulse_width_divisor_fault": 50,
+        "pulse_train_solver": "fista",
+        "linear_iters": null,
+        "multiharmonic_decimation": "auto"
+    },
+    "methods": ["glo_pulse_train", "glo_multiharmonic", "rcc", "lcgram", "pesogram"]
+}

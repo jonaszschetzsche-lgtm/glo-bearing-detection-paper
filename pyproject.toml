@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "glo"
+version = "0.1.0"
+description = "Generalized locally optimum (GLO) rolling bearing fault detection"
+requires-python = ">=3.10"
+dependencies = ["torch>=2.1", "numpy", "scipy", "matplotlib"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[tool.setuptools]
+packages = ["glo"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

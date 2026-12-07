@@ -1,0 +1,6 @@
+__pycache__/
+*.egg-info/
+.venv/
+.pytest_cache/
+# real data: available upon request, not distributed
+data/real_data/

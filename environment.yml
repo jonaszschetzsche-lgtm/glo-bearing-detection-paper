@@ -1,0 +1,14 @@
+name: glo
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - pip:
+      - --extra-index-url https://download.pytorch.org/whl/cu124
+      - torch==2.6.0
+      - numpy==2.4.6
+      - scipy==1.17.1
+      - matplotlib==3.11.2
+      - pytest==9.2.0
+      - -e .

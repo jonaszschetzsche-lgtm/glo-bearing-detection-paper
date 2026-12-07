@@ -1,0 +1,21 @@
+\begin{table*}[!t]
+\centering
+\caption{Detection performance on incident~1 for different assumed fault onsets: AUC and $P_\mathrm{D}$ at $P_\mathrm{FA}=0.01$. $\mathcal{H}_0$: 239 healthy records (days 211--625); $\mathcal{H}_1$: records from the given day to day 147. Days relative to the first record. Best value per row in bold.}
+\label{tab:onset}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lccccccccccccc}
+\toprule
+$\mathcal{H}_1$ from day & records & \multicolumn{2}{c}{GLO-PT} & \multicolumn{2}{c}{GLO-MH} & \multicolumn{2}{c}{RCC} & \multicolumn{2}{c}{ICS2} & \multicolumn{2}{c}{LCgram} & \multicolumn{2}{c}{PESOgram} \\
+\cmidrule(lr){3-4} \cmidrule(lr){5-6} \cmidrule(lr){7-8} \cmidrule(lr){9-10} \cmidrule(lr){11-12} \cmidrule(lr){13-14}
+ & & AUC & $P_\mathrm{D}$ & AUC & $P_\mathrm{D}$ & AUC & $P_\mathrm{D}$ & AUC & $P_\mathrm{D}$ & AUC & $P_\mathrm{D}$ & AUC & $P_\mathrm{D}$ \\
+\midrule
+35 & 91 & \textbf{0.88} & \textbf{0.59} & 0.87 & 0.58 & 0.64 & 0.03 & 0.72 & 0.07 & 0.85 & 0.53 & 0.79 & 0.43 \\
+42 & 84 & \textbf{0.91} & \textbf{0.64} & 0.89 & 0.63 & 0.65 & 0.04 & 0.74 & 0.07 & 0.88 & 0.57 & 0.82 & 0.46 \\
+52 & 74 & \textbf{0.94} & \textbf{0.70} & 0.93 & \textbf{0.70} & 0.65 & 0.04 & 0.76 & 0.08 & 0.91 & 0.65 & 0.84 & 0.51 \\
+60 & 67 & \textbf{0.97} & \textbf{0.78} & \textbf{0.97} & 0.76 & 0.64 & 0.04 & 0.77 & 0.07 & 0.94 & 0.72 & 0.88 & 0.55 \\
+67 & 60 & \textbf{0.98} & \textbf{0.83} & \textbf{0.98} & 0.82 & 0.65 & 0.05 & 0.78 & 0.08 & 0.96 & 0.80 & 0.91 & 0.62 \\
+78 & 50 & \textbf{0.99} & \textbf{0.90} & 0.98 & 0.86 & 0.67 & 0.06 & 0.78 & 0.08 & 0.96 & 0.84 & 0.93 & 0.66 \\
+92 & 41 & \textbf{1.00} & \textbf{0.95} & \textbf{1.00} & \textbf{0.95} & 0.66 & 0.07 & 0.78 & 0.10 & 0.99 & \textbf{0.95} & 0.96 & 0.73 \\
+\bottomrule
+\end{tabular}
+\end{table*}
