@@ -45,7 +45,7 @@ Evaluation protocol (identical for every method)
 Outputs
 -------
 figures/fig_real_world.pdf            significance maps over time and f_f / f_shaft, early phase
-                                      (days 17 - 108; one IEEE column)
+                                      (days 0 - 108; one IEEE column)
 results/table_periods.csv / .tex      AUC and P_D at P_FA = 0.01 per period (transition / early H1 /
                                       late H1 / H1) and the alarm days
 figures/fig_real_world_roc.pdf        supplementary: ROC (H1 vs. H0) and detection rate over time
@@ -91,7 +91,7 @@ COLORS = {"glo_pulse_train": "#257de0", "glo_multiharmonic": "#f47230", "rcc": "
 
 # times: days relative to the first record (day 0); intervals [start, end)
 WINDOW = (0, 148)                                   # incident window (supplementary figure)
-FIG_WINDOW = (17, 109)                              # Fig. 1: the early phase
+FIG_WINDOW = (0, 109)                               # Fig. 1: from the first record through the early phase
 H1_START = 60                                       # fault established
 EARLY_END = 92                                      # early H1 = first month of H1
 TRANSITION = (35, H1_START)                         # excluded from H0 and H1
