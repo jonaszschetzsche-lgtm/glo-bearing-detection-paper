@@ -117,5 +117,8 @@ score is the sum over the fault band; ICS2 is scored by the maximum of the same 
 
 ## License
 
-The code in this repository is licensed under the [MIT License](LICENSE). The real-world dataset
-on Zenodo is licensed under CC BY 4.0.
+The code in this repository is licensed under the [PolyForm Noncommercial License 1.0.0](LICENSE)
+(`PolyForm-Noncommercial-1.0.0`; non-commercial and academic/research use permitted; commercial use
+requires a separate license). The real-world dataset on Zenodo is licensed under CC BY-NC 4.0.
+
+Required Notice: Copyright 2026 Jonas Zschetzsche (https://github.com/jonaszschetzsche-lgtm/glo-bearing-detection-paper)
