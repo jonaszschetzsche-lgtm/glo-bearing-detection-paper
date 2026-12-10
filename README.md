@@ -47,11 +47,11 @@ NNLS solver in float32).
 
 ```
 glo/                         detector library (PyTorch, runs on the CPU or GPU)
-  envelope.py                AR prewhitening (Yule-Walker), generalized envelope (38), covariance (39)
-  noise_models.py            score functions of the Gaussian, logistic and Student-t noise models
+  envelope.py                AR prewhitening (Yule-Walker), generalized envelope (36), covariance (37)
+  noise_models.py            score functions of the Gaussian and logistic noise models
   filters.py                 bandpass filter bank
   pulse_train.py             pulse-train subspace: linear (OR) and bilinear (IR) NNLS, FISTA solver
-  multiharmonic.py           multiharmonic subspace statistic (42)
+  multiharmonic.py           multiharmonic subspace statistic (40)
   decimation.py              lowpass + decimation of the envelope before Stage 2 ("auto" factor)
   detector.py                GLO pulse train / multiharmonic detectors, period grid
   benchmarks.py              reference methods: RCC, ICS2, LCgram, PESOgram
@@ -74,8 +74,9 @@ tests/                       unit tests and a smoke test of the simulation and F
 
 The simulation data are included. The real-data recordings (one vibration channel of an
 industrial machine, 365 records, 366 MB) and the statistics derived from them are not stored in
-this repository; they are distributed separately. Place them in `data/real_data/` as shown below
-to run `compute_real_data.py` and `paper_real_data.py`; `figures/` and `results/` contain the
+this repository; they are archived on Zenodo (<https://doi.org/10.5281/zenodo.25047778>).
+Download the archive and place its files in `data/real_data/` as shown below to run
+`compute_real_data.py` and `paper_real_data.py`; `figures/` and `results/` contain the
 outputs obtained with them.
 
 ```
@@ -113,3 +114,8 @@ The real-data statistics files hold GLO pulse train, GLO multiharmonic, RCC, LCg
 per cyclic frequency; at a single cyclic frequency RCC equals ICS2. `paper_real_data.py` scores a
 record by the maximum of the normalized statistic over the fault band, except for RCC, whose
 score is the sum over the fault band; ICS2 is scored by the maximum of the same values.
+
+## License
+
+The code in this repository is licensed under the [MIT License](LICENSE). The real-world dataset
+on Zenodo is licensed under CC BY 4.0.

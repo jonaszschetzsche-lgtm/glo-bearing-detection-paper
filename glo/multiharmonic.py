@@ -1,4 +1,4 @@
-"""Stage 2a: GLO statistic with the multiharmonic subspace (Eqs. 40-42)."""
+"""Stage 2a: GLO statistic with the multiharmonic subspace (Eqs. 38-40)."""
 import torch
 
 
@@ -38,10 +38,10 @@ def envelope_psd(cy, psi):
 def spectral_summation(y, P_min, P_max, K, P_mod=1, sidebands=0, nfft_factor=16, cy=None, nfft=None, n_norm=None):
     """Multiharmonic statistic for every search frequency f_f.
 
-    With the envelope covariance cy this is the GLO statistic of Eq. (42),
+    With the envelope covariance cy this is the GLO statistic of Eq. (40),
         T(f_f) = sqrt( 2/N * sum_{k, m} |Y(k f_f + m f_m)|^2 / P_y(k f_f + m f_m) ),
     with k = 1..K and |m| <= sidebands. Without cy it is the plain sum of |Y|^2 / N
-    (not normalized; only kept for comparison with the submitted version).
+    (not normalized).
 
     Args:
         y: generalized envelope, shape (B, M, N).

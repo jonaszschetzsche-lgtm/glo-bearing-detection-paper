@@ -11,7 +11,7 @@ def impulse_response(fs, fc, B, length, device=None):
 
 
 def random_excitation(P, B, N, rel_jitter, excitation_length, device=None):
-    """Excitation sequence e[n] of Eq. (47): N(0,1) samples in windows of length W at
+    """Excitation sequence e[n] of Eq. (45): N(0,1) samples in windows of length L at
     jittered pulse times n0 + kP + Delta_k, with n0 ~ U[0, P) and 3 sigma_Delta = rel_jitter * P.
     P is a scalar or a tensor of B periods (one per trial). Returns (B, N)."""
     P = torch.as_tensor(P, device=device, dtype=torch.float32).reshape(-1, 1).expand(B, 1)

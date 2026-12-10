@@ -41,7 +41,7 @@ def _nfft(N, nfft_factor):
 
 
 def ses_squared(x, filterbank, nfft_factor=4):
-    """SES^2 of Eq. (44) for every filter (DC kept, it normalizes RCC and ICS2), and the FFT size."""
+    """SES^2 of Eq. (42) for every filter (DC kept, it normalizes RCC and ICS2), and the FFT size."""
     N = x.shape[-1]
     nfft = _nfft(N, nfft_factor)
     y = filterbank_conv1d(x, filterbank)
@@ -53,10 +53,10 @@ def _remove_mean(v):
 
 
 def les_squared(x, filterbank, nfft_factor=4):
-    """LES^2 of Eq. (45), of the mean-removed log-envelope, for every filter, and the FFT size."""
+    """LES^2 of Eq. (43), of the mean-removed log-envelope, for every filter, and the FFT size."""
     N = x.shape[-1]
     nfft = _nfft(N, nfft_factor)
-    y = analytic_envelope(filterbank_conv1d(x, filterbank))
+    y = analytic_envelope(filterbank_conv1d(x, filterbank)).clamp_min(1e-30)
     return torch.abs(torch.fft.rfft(_remove_mean(torch.log(y)), dim=-1, n=nfft)) ** 2 / N, nfft
 
 
@@ -96,14 +96,14 @@ def lcgram(x, filterbank, P_min, P_max, K, P_mod=1, sidebands=0, nfft_factor=4):
 
 
 def _normalized(S):
-    return S / torch.max(S)
+    return S / S.amax(dim=-1, keepdim=True).clamp_min(1e-30)
 
 
 def product_envelope_spectrum(x, filterbank, nfft):
-    """PES = SES * LES * ES (Eqs. 44-46) of the mean-removed squared, log- and plain envelopes,
+    """PES = SES * LES * ES (Eqs. 42-44) of the mean-removed squared, log- and plain envelopes,
     each normalized to its maximum (which does not affect the PESOgram ratio)."""
     y = filterbank_conv1d(x, filterbank)
-    env = analytic_envelope(y)
+    env = analytic_envelope(y).clamp_min(1e-30)
     spectra = []
     for v in (y**2, torch.log(env), env):
         spectra.append(_normalized(torch.abs(torch.fft.rfft(_remove_mean(v), dim=-1, n=nfft))))
@@ -138,7 +138,7 @@ def all_statistics(x, filterbank, P_min, P_max, K, P_mod=1, sidebands=0, nfft_fa
                 out[name] = fn(SES, *args)
         del SES
     if {"lcgram", "pesogram"} & set(methods):
-        env = analytic_envelope(y)
+        env = analytic_envelope(y).clamp_min(1e-30)
         L = torch.abs(torch.fft.rfft(_remove_mean(torch.log(env)), dim=-1, n=nfft))
         if "lcgram" in methods:
             out["lcgram"] = _lcgram(L**2 / N, *args)
@@ -176,7 +176,7 @@ def all_statistics_per_frequency(x, filterbank, P_min, P_max, K, P_mod=1, sideba
             if name in methods:
                 out[name] = t
     if {"lcgram", "pesogram"} & set(methods):
-        env = analytic_envelope(y)
+        env = analytic_envelope(y).clamp_min(1e-30)
         L = torch.abs(torch.fft.rfft(_remove_mean(torch.log(env)), dim=-1, n=nfft))
         if "lcgram" in methods:
             out["lcgram"] = harmonic_sum(L**2 / N)

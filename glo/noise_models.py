@@ -3,7 +3,7 @@
 Each model provides the memoryless score function phi(z) (Eq. 28) and the observed
 Fisher information phi'(z) (Eq. 31), a maximum-likelihood fit of its location/scale
 under H0, and the moments I = E{phi^2} and kappa = E{(phi^2 - phi')^2} needed for the
-envelope covariance C_y (Eq. 39).
+envelope covariance C_y (Eq. 37).
 """
 import math
 
@@ -64,7 +64,7 @@ class GaussianNoise(BaseNoise):
         return torch.exp(-0.5 * z**2) / (self.sigma * math.sqrt(2 * math.pi))
 
     def score(self, x):
-        return -(x - self.mu) / (self.sigma**2)
+        return (x - self.mu) / (self.sigma**2)
 
     def ofi(self, x):
         return torch.ones_like(x) / (self.sigma**2)

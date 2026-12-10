@@ -31,16 +31,16 @@ def test_envelope_is_zero_mean_under_h0(h0_envelope):
 
 @pytest.mark.parametrize("lag", [0, 2, 5])
 def test_covariance_matches_empirical(h0_envelope, lag):
-    """Eq. (39): c_y[k] = 2 I^2 r_u[k]^2 + (kappa - 2 I^2) r_u2[k]."""
+    """Eq. (37): c_y[k] = 2 I^2 r_u[k]^2 + (kappa - 2 I^2) r_u2[k]."""
     y, cy = h0_envelope
     n = y.shape[-1]
     emp = (y[..., : n - lag] * y[..., lag:]).mean(dim=(0, 2))
-    # 3 % of the variance c_y[0]: Monte Carlo error; the minus sign of the submitted Eq. (39) is off by up to 9 %
+    # 3 % of the variance c_y[0]: Monte Carlo tolerance
     assert torch.all((emp - cy[0, :, lag]).abs() <= 0.03 * cy[0, :, 0])
 
 
 def test_multiharmonic_is_calibrated_under_h0(h0_envelope):
-    """Eq. (42): every term |Y|^2/(N P_y) has unit mean under H0, for every filter."""
+    """Eq. (40): every term |Y|^2/(N P_y) has unit mean under H0, for every filter."""
     y, cy = h0_envelope
     P = FS / (6.2 * 0.63)
     for K, S, P_mod in [(5, 0, 1), (3, 2, FS / 0.63)]:

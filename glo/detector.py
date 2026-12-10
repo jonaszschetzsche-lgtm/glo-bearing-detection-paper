@@ -38,7 +38,7 @@ def glo_pulse_train(y, cy, P_grid, sigma_f, P_mod=None, sigma_m=None, solver="fi
     """GLO statistic with the periodic pulse subspace for every (filter, period): (B, M, Q).
 
     Linear model (4) if P_mod is None (unmodulated faults), bilinear model (5) otherwise.
-    solver: "fista" (default) or "pgd" (submitted version). Iteration counts left at None
+    solver: "fista" (default) or "pgd". Iteration counts left at None
     take the solver's defaults, pulse_train.SOLVER_DEFAULTS.
     decimation: None (full rate), "auto" (largest factor whose flat passband covers the pulse
     spectrum down to decimation_tol) or an integer factor; see glo.decimation.
@@ -72,7 +72,7 @@ def pulse_train_solver_kwargs(det):
 
 
 def glo_multiharmonic(y, cy, P_min, P_max, n_harmonics, P_mod=1, sidebands=0, nfft_factor=4, decimation=None):
-    """GLO statistic with the multiharmonic subspace, Eq. (42), on the FFT search grid: (B, M, n_psi).
+    """GLO statistic with the multiharmonic subspace, Eq. (40), on the FFT search grid: (B, M, n_psi).
 
     decimation: None (full rate), "auto" (largest factor whose flat passband covers the highest
     harmonic/sideband) or an integer factor. The FFT size is chosen so that the search grid is

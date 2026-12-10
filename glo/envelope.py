@@ -40,7 +40,7 @@ def prewhiten_ar(x: torch.Tensor, order: int) -> torch.Tensor:
 
 
 def envelope_covariance(h: torch.Tensor, I: torch.Tensor, kappa: torch.Tensor) -> torch.Tensor:
-    """Autocovariance sequence c_y[k] of the generalized envelope under H0, Eq. (39).
+    """Autocovariance sequence c_y[k] of the generalized envelope under H0, Eq. (37).
 
     Returns shape (1, M, 2L) in circular layout: lags 0..L-1 at indices 0..L-1, lag +-L
     (always zero) at index L, lags -(L-1)..-1 at indices L+1..2L-1.
@@ -53,7 +53,7 @@ def envelope_covariance(h: torch.Tensor, I: torch.Tensor, kappa: torch.Tensor) -
 
 def extract_envelope(x: torch.Tensor, h: torch.Tensor, noise_type: str = "logistic", fit_noise_pdf: bool = True,
                      highpass_bins: int = 0, remove_mean: bool = True):
-    """Generalized data envelope y[n] (Eq. 38) for every bandpass filter in h.
+    """Generalized data envelope y[n] (Eq. 36) for every bandpass filter in h.
 
     Args:
         x: prewhitened data z[n], shape (B, N).
@@ -72,7 +72,7 @@ def extract_envelope(x: torch.Tensor, h: torch.Tensor, noise_type: str = "logist
             C_y is not modified (the change of the covariance is of order 1/N).
     Returns:
         y: (B, M, N) generalized envelope.
-        cy: (1, M, 2L) its autocovariance sequence under H0, Eq. (39).
+        cy: (1, M, 2L) its autocovariance sequence under H0, Eq. (37).
     """
     noise_model = NOISE_MODELS[noise_type.lower()]()
     if fit_noise_pdf:

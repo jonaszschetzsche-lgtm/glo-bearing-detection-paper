@@ -9,6 +9,7 @@ Usage:
     python scripts/plot_fig2.py --results results/fig2_simulation.npz   # after re-running the simulation
 """
 import argparse
+import sys
 from pathlib import Path
 
 import matplotlib
@@ -17,11 +18,12 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
 from glo.evaluation import pd_curve  # noqa: E402
 
 import paper_style  # noqa: E402  (scripts/paper_style.py)
-
-ROOT = Path(__file__).resolve().parents[1]
 LABELS = {"glo_pulse_train": "GLO-PT (prop.)", "glo_multiharmonic": "GLO-MH (prop.)",
           "rcc": "RCC", "ics2": "ICS2", "lcgram": "LCgram", "pesogram": "PESOgram"}
 ORDER = list(LABELS)  # plotting and legend order

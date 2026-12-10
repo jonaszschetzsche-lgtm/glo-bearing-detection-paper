@@ -1,7 +1,7 @@
 """Optional low-rate Stage 2: lowpass and decimate the generalized envelope before model fitting.
 
 The periodic envelope models of Stage 2 only occupy low frequencies: the multiharmonic
-subspace (40) consists of the lines k f_f + m f_m, and the periodic pulse subspace (43) of
+subspace (38) consists of the lines k f_f + m f_m, and the periodic pulse subspace (41) of
 Gaussian pulses whose spectrum exp(-2 pi^2 sigma_p^2 f^2) is negligible beyond a few
 1/(2 pi sigma_p). Lowpass filtering y with a filter that is flat (gain 1) over that band
 leaves y^T d unchanged for every model vector d in the band, so the statistics can be

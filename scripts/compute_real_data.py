@@ -9,7 +9,7 @@ and computes, for every record, the statistic of every detector on a grid of cyc
 frequencies f_f / f_shaft = 6.17 / (1 -+ 0.02) (200 points), maximized over the bandpass filter bank:
 
     AR(10) prewhitening (Yule-Walker, Eqs. (25), (26)), applied to all detectors
-    GLO pulse train / multiharmonic: generalized envelope (38), Stage 2 (pulse train / Eq. (42))
+    GLO pulse train / multiharmonic: generalized envelope (36), Stage 2 (pulse train / Eq. (40))
     RCC (= ICS2 at a single frequency), LCgram, PESOgram: harmonic sums of the envelope spectra
 
 Output (one .npz): day, fs, f_rel, config and one (n_records, 200) array per method.

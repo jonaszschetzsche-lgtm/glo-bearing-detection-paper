@@ -1,7 +1,7 @@
-"""Stage 2b: GLO statistic with the periodic pulse subspace (Eq. 43, Appendix B).
+"""Stage 2b: GLO statistic with the periodic pulse subspace (Eq. 41, Appendix B).
 
-Linear model (unmodulated faults): non-negative LS solved by projected gradient descent
-(PGD, Algorithm 2). Bilinear model (modulated faults): alternating PGD (Algorithm 3).
+Linear model (unmodulated faults): non-negative LS solved by FISTA (Algorithm 1).
+Bilinear model (modulated faults): alternating FISTA (Algorithm 2).
 All iterations run in the reduced K-dimensional parameter space: the Gram matrix
 Phi^T C_y Phi of a uniformly shifted pulse basis is circulant, so it is applied via FFT.
 
@@ -9,7 +9,7 @@ Two solvers are available for the non-negative LS (sub)problems:
   "fista": accelerated projected gradient (FISTA, Beck and Teboulle 2009) with the
            gradient-based adaptive restart of O'Donoghue and Candes (2015), per problem.
            Default; reaches the same optimum in far fewer iterations.
-  "pgd":   plain projected gradient descent with the settings of the submitted manuscript.
+  "pgd":   plain projected gradient descent (reference baseline solver).
 """
 from collections import OrderedDict
 
@@ -52,7 +52,7 @@ def cached_basis(P, N, sigma, device):
 
 
 def pulse_train_basis(P, N, sigma, K=None):
-    """Sparse pulse-centre matrix and Gaussian pulse of the periodic pulse subspace (43).
+    """Sparse pulse-centre matrix and Gaussian pulse of the periodic pulse subspace (41).
 
     Args:
         P: 1D tensor of Q candidate periods (samples).
@@ -152,7 +152,7 @@ def solve_linear(y, cy, Ht, sp, rsp, sigma, n_pulses, max_iter=None, rel_tol=1e-
 
     solver="fista" runs max_iter (default 100) accelerated iterations; solver="pgd" runs plain
     PGD for at most max_iter (default 2000) iterations, stopping early when the relative change
-    of alpha falls below rel_tol (the submitted version).
+    of alpha falls below rel_tol.
     """
     if solver not in SOLVER_DEFAULTS:
         raise ValueError(f"unknown solver {solver!r}")
@@ -276,7 +276,7 @@ def solve_bilinear(W, C, N, outer_iters=None, inner_iters=None, solver="fista"):
     """Alternating minimization for the bilinear non-negative LS problem, returns (alpha_f, alpha_m, T).
 
     Each half step solves the non-negative LS subproblem in alpha_f (alpha_m) with inner_iters
-    iterations of FISTA (default 5 outer x 30 inner) or plain PGD (default 10 x 100, submitted version).
+    iterations of FISTA (default 5 outer x 30 inner) or plain PGD (default 10 x 100).
     """
     if solver not in SOLVER_DEFAULTS:
         raise ValueError(f"unknown solver {solver!r}")

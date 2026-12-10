@@ -137,7 +137,7 @@ def device_name(device):
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--config", type=Path, default=ROOT / "configs" / "simulation.json")
-    p.add_argument("--devices", nargs="+", default=["cuda:0", "cpu"])
+    p.add_argument("--devices", nargs="+", default=["cuda:0", "cpu"] if torch.cuda.is_available() else ["cpu"])
     p.add_argument("--faults", nargs="+", default=["OR", "IR"])
     p.add_argument("--methods", nargs="+", default=METHODS + ["stage1"], choices=METHODS + ["stage1"])
     p.add_argument("--warmup", type=int, default=2)
@@ -183,7 +183,7 @@ def main():
     for m in a.methods:
         md.append(f"| {LABELS[m]} | " + " | ".join(
             f"{get[d, ft, m]['median_s']:.3f} ± {get[d, ft, m]['std_s']:.3f}" for d in devs for ft in a.faults) + " |")
-    a.out.with_suffix(".md").write_text("\n".join(md) + "\n")
+    a.out.with_suffix(".md").write_text("\n".join(md) + "\n", encoding="utf-8")
     tex = [r"\begin{tabular}{l" + "r" * (len(devs) * len(a.faults)) + "}", r"\toprule",
            " & " + " & ".join(rf"\multicolumn{{{len(a.faults)}}}{{c}}{{{'GPU' if d.startswith('cuda') else 'CPU'}}}"
                               for d in devs) + r" \\",
@@ -192,7 +192,7 @@ def main():
         tex.append(f"{LABELS[m]} & " + " & ".join(f"{get[d, ft, m]['median_s']:.2f}" for d in devs for ft in a.faults)
                    + r" \\")
     tex += [r"\bottomrule", r"\end{tabular}"]
-    a.out.with_suffix(".tex").write_text("\n".join(tex) + "\n")
+    a.out.with_suffix(".tex").write_text("\n".join(tex) + "\n", encoding="utf-8")
     print("\n".join(md))
     print(f"saved {a.out.with_suffix('.csv')}, .md, .tex")
 
